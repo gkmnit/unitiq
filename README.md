@@ -6,9 +6,9 @@ Built for the Stripe x The Product Folks "Make it Count" hackathon, December 202
 
 ## Try it live
 
-- Client side (the finance team's dashboard): **LIVE_URL/#/client**
-- Customer side (best on a phone): **LIVE_URL/#/customer**
-- Everything on one page: **LIVE_URL**
+- Client side (the finance team's dashboard): **https://unitiq.onrender.com/#/client**
+- Customer side (best on a phone): **https://unitiq.onrender.com/#/customer**
+- Everything on one page: **https://unitiq.onrender.com**
 
 Every demo login uses the password `Password@123`. One tap logs you in.
 

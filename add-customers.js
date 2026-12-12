@@ -8,6 +8,8 @@ require("./lib/env");
 const db = require("./lib/db");
 const E = require("./lib/engine");
 const { serial } = require("./lib/queue");
+const fs = require("fs"), path = require("path");
+const { createCompany } = require("./lib/companies");
 const PW = process.env.MG_DEMO_PASSWORD || "Password@123";
 
 // slug, plan key, name, email, country, language, use case, usage { item key: amount }
@@ -98,6 +100,23 @@ async function main() {
     console.log("Checking billing addresses and unpaid invoices...");
     const r = await serial(() => E.fixPayments((l) => console.log(l)));
     console.log(`Paid now: ${r.fixed}. Still refused: ${r.failed}.${r.firstError ? `\n${r.firstError}` : ""}\n`);
+  }
+  // companies from the industry library that the demo needs (made once; the laptop sandbox has them already)
+  const L = JSON.parse(fs.readFileSync(path.join(__dirname, "seed", "industries.json"), "utf8")).templates;
+  for (const slug of [...new Set([...NEW, ...MOVERS].map((r) => r[0]))]) {
+    if (db.get("select 1 from companies where slug = ?", slug)) continue;
+    const t = L.find((x) => x.slug === slug);
+    if (!t) continue;
+    try {
+      await serial(async () => {
+        const cid = createCompany({ ...t, finance: { email: `finance@${slug}.example`, name: `${t.name} finance` } }, PW);
+        await E.setupCompanyStripe(cid);
+        const plans = E.plans(cid);
+        for (const cu of t.customers) await E.addCustomer(cid, { ...cu, plan_id: plans.find((x) => x.key === cu.plan).id, password: PW }, "setup");
+        await E.runDays(cid, 30);
+      });
+      console.log(`Added ${t.name}.`);
+    } catch (e) { console.log(`Could not add ${t.name}: ${e.message}`); }
   }
   for (const [slug, planKey, name, email, country, lang, useCase, usage] of NEW) {
     const c = db.get("select id, name from companies where slug = ?", slug);
