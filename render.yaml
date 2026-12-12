@@ -11,3 +11,5 @@ services:
         value: 22.14.0
       - key: STRIPE_MODE
         value: mock
+      - key: DEMO_PASSWORDS
+        value: "1"

@@ -101,6 +101,13 @@ async function main() {
     const r = await serial(() => E.fixPayments((l) => console.log(l)));
     console.log(`Paid now: ${r.fixed}. Still refused: ${r.failed}.${r.firstError ? `\n${r.firstError}` : ""}\n`);
   }
+  // on the public demo site (DEMO_PASSWORDS=1), every login uses the one demo password shown on the page
+  if (process.env.DEMO_PASSWORDS === "1" || process.env.RENDER === "true") {
+    const { hashPassword, checkPassword } = require("./lib/auth");
+    let reset = 0;
+    for (const u of db.all("select id, pass_hash from users")) if (!checkPassword(PW, u.pass_hash)) { db.run("update users set pass_hash = ? where id = ?", hashPassword(PW), u.id); reset++; }
+    if (reset) console.log(`Demo password set on ${reset} logins.`);
+  }
   // companies from the industry library that the demo needs (made once; the laptop sandbox has them already)
   const L = JSON.parse(fs.readFileSync(path.join(__dirname, "seed", "industries.json"), "utf8")).templates;
   for (const slug of [...new Set([...NEW, ...MOVERS].map((r) => r[0]))]) {
