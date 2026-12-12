@@ -1,0 +1,13 @@
+{
+  "name": "unitiq",
+  "version": "1.0.0",
+  "description": "UnitIQ: AI cost, pricing and billing decisions on top of Stripe",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "setup": "node setup.js",
+    "start": "node server.js",
+    "test": "node test/run.js"
+  },
+  "dependencies": {}
+}

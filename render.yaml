@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: unitiq
+    runtime: node
+    plan: free
+    buildCommand: echo no build needed
+    startCommand: node add-customers.js && node server.js
+    healthCheckPath: /api/me
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: STRIPE_MODE
+        value: mock

@@ -1,0 +1,824 @@
+{
+ "_about": "Demo data. Setup copies this into the database (data/unitiq.db). Edit it, or delete it and add your own companies from the app. Costs are example rates: replace them with your own provider prices or invoices.",
+ "platform": {
+  "fee": {
+   "rate": 1,
+   "floor_cents": 2900,
+   "cap_cents": 99900
+  }
+ },
+ "companies": [
+  {
+   "slug": "draftloom",
+   "name": "Draftloom",
+   "sells": "AI writing assistant (text)",
+   "unit_label": "credits",
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "target_margin": 60,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "finance": {
+    "email": "finance@draftloom.example",
+    "name": "Draftloom finance"
+   },
+   "items": [
+    {
+     "key": "credit",
+     "name": "Credits",
+     "unit": "credit",
+     "description": "One credit is a short piece of writing",
+     "recipe": {
+      "qty": {
+       "mean": 10,
+       "spread": 0.4
+      },
+      "failRate": 0.03,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 1000,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 600,
+        "spread": 0.3
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "economy",
+     "label": "Text model input",
+     "provider": "Example: small text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 60
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "economy",
+     "label": "Text model output",
+     "provider": "Example: small text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 240
+    }
+   ],
+   "plans": [
+    {
+     "key": "starter",
+     "name": "Starter",
+     "base_cents": 1900,
+     "open": true,
+     "items": {
+      "credit": {
+       "included": 1000,
+       "unit_cents": 2.5
+      }
+     }
+    },
+    {
+     "key": "pro",
+     "name": "Pro",
+     "base_cents": 4900,
+     "open": true,
+     "items": {
+      "credit": {
+       "included": 3000,
+       "unit_cents": 2
+      }
+     }
+    },
+    {
+     "key": "founders",
+     "name": "Founders",
+     "base_cents": 1500,
+     "open": false,
+     "note": "Early supporter price, closed to new customers",
+     "items": {
+      "credit": {
+       "included": 5000,
+       "unit_cents": 2
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Ana Ruiz",
+     "email": "ana@example.com",
+     "country": "US",
+     "plan": "starter",
+     "profile": {
+      "daily": {
+       "credit": 2
+      }
+     }
+    },
+    {
+     "name": "Ben Okafor",
+     "email": "ben@example.co.uk",
+     "country": "GB",
+     "plan": "starter",
+     "profile": {
+      "daily": {
+       "credit": 7.5
+      }
+     }
+    },
+    {
+     "name": "Chloe Martin",
+     "email": "chloe@example.com",
+     "country": "US",
+     "plan": "pro",
+     "profile": {
+      "daily": {
+       "credit": 10.5
+      }
+     }
+    },
+    {
+     "name": "Dev Studio GmbH",
+     "email": "billing@devstudio.example",
+     "country": "DE",
+     "plan": "pro",
+     "economy": true,
+     "profile": {
+      "daily": {
+       "credit": 8.5
+      }
+     }
+    },
+    {
+     "name": "Emil Novak",
+     "email": "emil@example.com",
+     "country": "US",
+     "plan": "founders",
+     "profile": {
+      "daily": {
+       "credit": 17
+      }
+     }
+    },
+    {
+     "name": "Fatima Haddad",
+     "email": "fatima@example.co.uk",
+     "country": "GB",
+     "plan": "founders",
+     "card": "fail",
+     "profile": {
+      "daily": {
+       "credit": 4
+      }
+     }
+    }
+   ],
+   "industry": "AI writing",
+   "idea": "AI apps sold by credits (the most common idea at the event)"
+  },
+  {
+   "slug": "voxa",
+   "name": "Voxa",
+   "sells": "Voice notes translated for families abroad (audio)",
+   "unit_label": "notes",
+   "fee_pct": 5,
+   "fee_fixed_cents": 0,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "target_margin": 60,
+   "notice_days": 30,
+   "suggest_mode": "save",
+   "min_saving_cents": 100,
+   "finance": {
+    "email": "finance@voxa.example",
+    "name": "Voxa finance"
+   },
+   "items": [
+    {
+     "key": "note_short",
+     "name": "Voice notes up to 2 minutes",
+     "unit": "note",
+     "description": "Transcribed, translated, and read aloud on request",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "stt_minutes": {
+        "mean": 0.9,
+        "spread": 0.4
+       },
+       "text_in_tokens": {
+        "mean": 400,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 450,
+        "spread": 0.3
+       },
+       "tts_chars": {
+        "mean": 700,
+        "spread": 0.4,
+        "chance": 0.35
+       },
+       "review_minutes": {
+        "mean": 2,
+        "spread": 0.5,
+        "chance": 0.03
+       }
+      }
+     }
+    },
+    {
+     "key": "note_long",
+     "name": "Voice notes over 2 minutes",
+     "unit": "long note",
+     "description": "Same work, longer audio",
+     "recipe": {
+      "failRate": 0.05,
+      "resources": {
+       "stt_minutes": {
+        "mean": 3.6,
+        "spread": 0.4
+       },
+       "text_in_tokens": {
+        "mean": 1600,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 1800,
+        "spread": 0.3
+       },
+       "tts_chars": {
+        "mean": 2800,
+        "spread": 0.4,
+        "chance": 0.35
+       },
+       "review_minutes": {
+        "mean": 4,
+        "spread": 0.5,
+        "chance": 0.05
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "stt_minutes",
+     "tier": "standard",
+     "label": "Speech to text",
+     "provider": "Example: transcription model",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 0.3
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Translation input",
+     "provider": "Example: small text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 60
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Translation output",
+     "provider": "Example: small text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 240
+    },
+    {
+     "kind": "tts_chars",
+     "tier": "standard",
+     "label": "Text to speech",
+     "provider": "Example: voice model",
+     "unit_label": "characters",
+     "per": 1000000,
+     "cents": 1500
+    },
+    {
+     "kind": "review_minutes",
+     "tier": "standard",
+     "label": "Human review",
+     "provider": "Your reviewers, $15 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 25
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "note_short": {
+       "included": 0,
+       "unit_cents": 5
+      },
+      "note_long": {
+       "included": 0,
+       "unit_cents": 10
+      }
+     }
+    },
+    {
+     "key": "family",
+     "name": "Family",
+     "base_cents": 400,
+     "open": true,
+     "items": {
+      "note_short": {
+       "included": 80,
+       "unit_cents": 5
+      },
+      "note_long": {
+       "included": 10,
+       "unit_cents": 10
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Meera Iyer",
+     "email": "meera@example.co.uk",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "note_short": 3,
+       "note_long": 0.3
+      }
+     }
+    },
+    {
+     "name": "The Okonkwo family",
+     "email": "okonkwo@example.com",
+     "country": "US",
+     "plan": "family",
+     "profile": {
+      "daily": {
+       "note_short": 4,
+       "note_long": 0.6
+      }
+     }
+    },
+    {
+     "name": "Lucia Bianchi",
+     "email": "lucia@example.it",
+     "country": "IT",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "note_short": 1,
+       "note_long": 0.1
+      }
+     }
+    },
+    {
+     "name": "Arjun Patel",
+     "email": "arjun@example.ca",
+     "country": "CA",
+     "plan": "family",
+     "profile": {
+      "daily": {
+       "note_short": 1.5,
+       "note_long": 0.2
+      }
+     }
+    },
+    {
+     "name": "Sofia Haddad",
+     "email": "sofia@example.ae",
+     "country": "AE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "note_short": 6,
+       "note_long": 1
+      }
+     }
+    }
+   ],
+   "industry": "Voice notes",
+   "idea": "Voice notes from grandparents, translated"
+  },
+  {
+   "slug": "retouchly",
+   "name": "Retouchly",
+   "sells": "Product photo editing for online sellers (images)",
+   "unit_label": "images",
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "target_margin": 60,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 500,
+   "finance": {
+    "email": "finance@retouchly.example",
+    "name": "Retouchly finance"
+   },
+   "items": [
+    {
+     "key": "auto_edit",
+     "name": "Automatic edits",
+     "unit": "image",
+     "description": "Background removal, light and colour fixes by the image model",
+     "recipe": {
+      "failRate": 0.05,
+      "resources": {
+       "image_in_tokens": {
+        "mean": 800,
+        "spread": 0.2
+       },
+       "image_out_tokens": {
+        "mean": 1500,
+        "spread": 0.5
+       }
+      }
+     }
+    },
+    {
+     "key": "retouch",
+     "name": "Manual retouching",
+     "unit": "retouch",
+     "description": "An editor finishes the image by hand",
+     "recipe": {
+      "failRate": 0.01,
+      "resources": {
+       "editor_minutes": {
+        "mean": 6,
+        "spread": 0.5
+       },
+       "image_out_tokens": {
+        "mean": 1500,
+        "spread": 0.3
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "image_in_tokens",
+     "tier": "standard",
+     "label": "Image model input",
+     "provider": "Example: image model",
+     "unit_label": "image tokens",
+     "per": 1000000,
+     "cents": 400
+    },
+    {
+     "kind": "image_out_tokens",
+     "tier": "standard",
+     "label": "Image model output",
+     "provider": "Example: image model, batch rate",
+     "unit_label": "image tokens",
+     "per": 1000000,
+     "cents": 1500
+    },
+    {
+     "kind": "editor_minutes",
+     "tier": "standard",
+     "label": "Editor time",
+     "provider": "Your editors, $12 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 20
+    }
+   ],
+   "plans": [
+    {
+     "key": "seller",
+     "name": "Seller",
+     "base_cents": 2900,
+     "open": true,
+     "items": {
+      "auto_edit": {
+       "included": 300,
+       "unit_cents": 8
+      },
+      "retouch": {
+       "included": 5,
+       "unit_cents": 250
+      }
+     }
+    },
+    {
+     "key": "studio",
+     "name": "Studio",
+     "base_cents": 9900,
+     "open": true,
+     "items": {
+      "auto_edit": {
+       "included": 1500,
+       "unit_cents": 6
+      },
+      "retouch": {
+       "included": 25,
+       "unit_cents": 200
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Northwind Ceramics",
+     "email": "shop@northwind.example",
+     "country": "US",
+     "plan": "seller",
+     "profile": {
+      "daily": {
+       "auto_edit": 8,
+       "retouch": 0.1
+      }
+     }
+    },
+    {
+     "name": "Atelier Rosa",
+     "email": "hello@atelierrosa.example",
+     "country": "FR",
+     "plan": "seller",
+     "profile": {
+      "daily": {
+       "auto_edit": 45,
+       "retouch": 0.8
+      }
+     }
+    },
+    {
+     "name": "Kettle & Co",
+     "email": "team@kettleco.example",
+     "country": "GB",
+     "plan": "studio",
+     "profile": {
+      "daily": {
+       "auto_edit": 60,
+       "retouch": 1.2
+      }
+     }
+    },
+    {
+     "name": "Juniper Prints",
+     "email": "juniper@example.com.au",
+     "country": "AU",
+     "plan": "seller",
+     "profile": {
+      "daily": {
+       "auto_edit": 3,
+       "retouch": 0.05
+      }
+     }
+    }
+   ],
+   "industry": "Photo editing",
+   "idea": "Product photo editing by the image"
+  },
+  {
+   "slug": "dubline",
+   "name": "Dubline",
+   "sells": "AI dubbing for video creators (voice and video)",
+   "unit_label": "minutes",
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "target_margin": 60,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 1000,
+   "finance": {
+    "email": "finance@dubline.example",
+    "name": "Dubline finance"
+   },
+   "items": [
+    {
+     "key": "finished_minute",
+     "name": "Dubbed video minutes",
+     "unit": "minute",
+     "description": "Transcribe, translate, new voice, lip-sync and a human check, per finished minute",
+     "recipe": {
+      "qty": {
+       "mean": 6,
+       "spread": 0.5
+      },
+      "failRate": 0.06,
+      "rushItem": "rush_minute",
+      "resources": {
+       "stt_minutes": {
+        "mean": 1,
+        "spread": 0.05
+       },
+       "text_in_tokens": {
+        "mean": 400,
+        "spread": 0.2
+       },
+       "text_out_tokens": {
+        "mean": 500,
+        "spread": 0.2
+       },
+       "tts_chars": {
+        "mean": 900,
+        "spread": 0.2
+       },
+       "lipsync_seconds": {
+        "mean": 60,
+        "spread": 0.05
+       },
+       "review_minutes": {
+        "mean": 3,
+        "spread": 0.4
+       }
+      }
+     }
+    },
+    {
+     "key": "rush_minute",
+     "name": "Rush delivery (48 hours)",
+     "unit": "rush minute",
+     "description": "Extra per minute for 48-hour delivery",
+     "recipe": {
+      "resources": {
+       "review_minutes": {
+        "mean": 1.5,
+        "spread": 0.3
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "stt_minutes",
+     "tier": "standard",
+     "label": "Speech to text",
+     "provider": "Example: transcription model",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 0.3
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Translation input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Translation output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "tts_chars",
+     "tier": "standard",
+     "label": "New voice (text to speech)",
+     "provider": "Example: voice model",
+     "unit_label": "characters",
+     "per": 1000000,
+     "cents": 1500
+    },
+    {
+     "kind": "lipsync_seconds",
+     "tier": "standard",
+     "label": "Video lip-sync",
+     "provider": "Example: video model",
+     "unit_label": "seconds",
+     "per": 1,
+     "cents": 5
+    },
+    {
+     "kind": "review_minutes",
+     "tier": "standard",
+     "label": "Human QA",
+     "provider": "Your reviewers, $20 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 33
+    }
+   ],
+   "plans": [
+    {
+     "key": "creator",
+     "name": "Creator",
+     "base_cents": 4900,
+     "open": true,
+     "items": {
+      "finished_minute": {
+       "included": 5,
+       "unit_cents": 900
+      },
+      "rush_minute": {
+       "included": 0,
+       "unit_cents": 400
+      }
+     }
+    },
+    {
+     "key": "studio",
+     "name": "Studio",
+     "base_cents": 29900,
+     "open": true,
+     "items": {
+      "finished_minute": {
+       "included": 40,
+       "unit_cents": 700
+      },
+      "rush_minute": {
+       "included": 0,
+       "unit_cents": 400
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Maya Chen",
+     "email": "maya@example.com",
+     "country": "US",
+     "plan": "creator",
+     "profile": {
+      "daily": {
+       "finished_minute": 0.5
+      },
+      "rush": 0.2
+     }
+    },
+    {
+     "name": "Learnwell Academy",
+     "email": "ops@learnwell.example",
+     "country": "GB",
+     "plan": "studio",
+     "profile": {
+      "daily": {
+       "finished_minute": 1.2
+      },
+      "rush": 0.1
+     }
+    },
+    {
+     "name": "Tom\u00e1s Silva",
+     "email": "tomas@example.com.br",
+     "country": "BR",
+     "plan": "creator",
+     "profile": {
+      "daily": {
+       "finished_minute": 0.15
+      },
+      "rush": 0.3
+     }
+    },
+    {
+     "name": "Brightpath Media",
+     "email": "studio@brightpath.example",
+     "country": "CA",
+     "plan": "studio",
+     "profile": {
+      "daily": {
+       "finished_minute": 0.8
+      },
+      "rush": 0.15
+     }
+    }
+   ],
+   "industry": "Video dubbing",
+   "idea": "Dubbing priced by the finished minute"
+  }
+ ]
+}

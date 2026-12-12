@@ -1,0 +1,7 @@
+.env
+data/stripe-sandbox.db
+data/payment-errors.txt
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+node_modules/

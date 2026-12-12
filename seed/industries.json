@@ -1,0 +1,5322 @@
+{
+ "_about": "One ready company per usage-priced idea in the organisers' Problems to Build lists. Rates are examples: each company replaces them with its own provider prices and team costs.",
+ "demo": {
+  "draftloom": [
+   "AI apps sold by credits (the most common idea at the event)",
+   "AI writing"
+  ],
+  "voxa": [
+   "Voice notes from grandparents, translated",
+   "Voice notes"
+  ],
+  "retouchly": [
+   "Product photo editing by the image",
+   "Photo editing"
+  ],
+  "dubline": [
+   "Dubbing priced by the finished minute",
+   "Video dubbing"
+  ]
+ },
+ "preload": [
+  "medical-coding",
+  "call-audits",
+  "translation-new",
+  "clean-compute"
+ ],
+ "templates": [
+  {
+   "template": "rendering",
+   "slug": "rendering",
+   "idea": "Rendering priced by deadline",
+   "track": "Usage-Based",
+   "industry": "3D rendering",
+   "name": "Frameworks Render",
+   "sells": "Cloud rendering for architects and studios",
+   "unit_label": "frames",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "frame",
+     "name": "Rendered frames",
+     "unit": "frame",
+     "description": "Standard queue",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "gpu_seconds": {
+        "mean": 90,
+        "spread": 0.4
+       }
+      }
+     }
+    },
+    {
+     "key": "rush_frame",
+     "name": "Next-morning deadline",
+     "unit": "rush frame",
+     "description": "Extra per frame for a jump in the queue",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "gpu_seconds": {
+        "mean": 40,
+        "spread": 0.3
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "gpu_seconds",
+     "tier": "standard",
+     "label": "GPU time",
+     "provider": "Example: cloud GPU, $2.50 an hour",
+     "unit_label": "seconds",
+     "per": 1,
+     "cents": 0.07
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "frame": {
+       "included": 0,
+       "unit_cents": 15
+      },
+      "rush_frame": {
+       "included": 0,
+       "unit_cents": 10
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "frame": {
+       "included": 500,
+       "unit_cents": 13.5
+      },
+      "rush_frame": {
+       "included": 0,
+       "unit_cents": 9.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Harbor Inc",
+     "email": "billing1@rendering-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "frame": 20.833,
+       "rush_frame": 3.125
+      }
+     }
+    },
+    {
+     "name": "Northgate Ltd",
+     "email": "billing2@rendering-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "frame": 26.667,
+       "rush_frame": 4.0
+      }
+     }
+    },
+    {
+     "name": "Bluefin GmbH",
+     "email": "billing3@rendering-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "frame": 5.0,
+       "rush_frame": 0.75
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "clean-compute",
+   "slug": "clean-compute",
+   "idea": "Compute billing that rewards clean energy",
+   "track": "Usage-Based",
+   "industry": "GPU compute",
+   "name": "Greenhour Compute",
+   "sells": "GPU hours, cheaper when the grid is clean",
+   "unit_label": "GPU hours",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "gpu_hour",
+     "name": "GPU hours",
+     "unit": "GPU hour",
+     "description": "GPU hours",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "gpu_seconds": {
+        "mean": 3600,
+        "spread": 0.05
+       }
+      }
+     }
+    },
+    {
+     "key": "clean_hour",
+     "name": "GPU hours in clean windows",
+     "unit": "clean hour",
+     "description": "GPU hours in clean windows",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "gpu_seconds": {
+        "mean": 3600,
+        "spread": 0.05
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "gpu_seconds",
+     "tier": "standard",
+     "label": "GPU time",
+     "provider": "Example: cloud GPU, $2.50 an hour",
+     "unit_label": "seconds",
+     "per": 1,
+     "cents": 0.07
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "gpu_hour": {
+       "included": 0,
+       "unit_cents": 350
+      },
+      "clean_hour": {
+       "included": 0,
+       "unit_cents": 310
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "gpu_hour": {
+       "included": 20,
+       "unit_cents": 315.0
+      },
+      "clean_hour": {
+       "included": 0,
+       "unit_cents": 279.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Kestrel Inc",
+     "email": "billing1@clean-compute-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "gpu_hour": 0.833,
+       "clean_hour": 0.125
+      }
+     }
+    },
+    {
+     "name": "Linden Ltd",
+     "email": "billing2@clean-compute-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "gpu_hour": 1.067,
+       "clean_hour": 0.16
+      }
+     }
+    },
+    {
+     "name": "Copperleaf GmbH",
+     "email": "billing3@clean-compute-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "gpu_hour": 0.2,
+       "clean_hour": 0.03
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "machine-hours",
+   "slug": "machine-hours",
+   "idea": "Machine monitoring billed by the running hour",
+   "track": "Usage-Based",
+   "industry": "Machine monitoring",
+   "name": "Spindle Watch",
+   "sells": "Vibration monitoring for factory machines",
+   "unit_label": "running hours",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "machine_hour",
+     "name": "Machine running hours",
+     "unit": "running hour",
+     "description": "Machine running hours",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "sensor_hours": {
+        "mean": 1,
+        "spread": 0
+       },
+       "text_in_tokens": {
+        "mean": 600,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 60,
+        "spread": 0.3
+       },
+       "review_minutes": {
+        "mean": 5,
+        "spread": 0.5,
+        "chance": 0.004
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "sensor_hours",
+     "tier": "standard",
+     "label": "Sensor data and SIM",
+     "provider": "Example: IoT connectivity",
+     "unit_label": "device hours",
+     "per": 1,
+     "cents": 0.02
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "review_minutes",
+     "tier": "standard",
+     "label": "Engineer review",
+     "provider": "Your team, $30 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 50.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "machine_hour": {
+       "included": 0,
+       "unit_cents": 4
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "machine_hour": {
+       "included": 2000,
+       "unit_cents": 3.6
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Stonebridge Inc",
+     "email": "billing1@machine-hours-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "machine_hour": 83.333
+      }
+     }
+    },
+    {
+     "name": "Juniper Ltd",
+     "email": "billing2@machine-hours-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "machine_hour": 106.667
+      }
+     }
+    },
+    {
+     "name": "Maple Row GmbH",
+     "email": "billing3@machine-hours-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "machine_hour": 20.0
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "satellite",
+   "slug": "satellite",
+   "idea": "Satellite insights priced per acre",
+   "track": "Usage-Based",
+   "industry": "Satellite farm insights",
+   "name": "Acrewise",
+   "sells": "Crop health reports from satellite images",
+   "unit_label": "acres",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "acre",
+     "name": "Acres analysed",
+     "unit": "acre",
+     "description": "Acres analysed",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "imagery_acres": {
+        "mean": 1,
+        "spread": 0.1
+       },
+       "image_in_tokens": {
+        "mean": 1500,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 40,
+        "spread": 0.3
+       }
+      },
+      "qty": {
+       "mean": 400,
+       "spread": 0.6
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "imagery_acres",
+     "tier": "standard",
+     "label": "Satellite imagery",
+     "provider": "Example: imagery provider",
+     "unit_label": "acres",
+     "per": 1,
+     "cents": 0.4
+    },
+    {
+     "kind": "image_in_tokens",
+     "tier": "standard",
+     "label": "Vision model input",
+     "provider": "Example: vision model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 400
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "acre": {
+       "included": 0,
+       "unit_cents": 3
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "acre": {
+       "included": 5000,
+       "unit_cents": 2.7
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Riverside Inc",
+     "email": "billing1@satellite-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "acre": 0.521
+      }
+     }
+    },
+    {
+     "name": "Atlas Pty",
+     "email": "billing2@satellite-client.example",
+     "country": "AU",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "acre": 0.667
+      }
+     }
+    },
+    {
+     "name": "Orchard Co",
+     "email": "billing3@satellite-client.example",
+     "country": "CA",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "acre": 0.125
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "translation-new",
+   "slug": "translation-new",
+   "idea": "Translation priced by what is actually new",
+   "track": "Usage-Based",
+   "industry": "Translation",
+   "name": "Wordbank Translate",
+   "sells": "Translation into Indian languages, priced by match band",
+   "unit_label": "words",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "new_word",
+     "name": "New words",
+     "unit": "new word",
+     "description": "New words",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 2,
+        "spread": 0.2
+       },
+       "text_out_tokens": {
+        "mean": 3,
+        "spread": 0.2
+       },
+       "editor_minutes": {
+        "mean": 0.05,
+        "spread": 0.4
+       }
+      },
+      "qty": {
+       "mean": 1800,
+       "spread": 0.6
+      }
+     }
+    },
+    {
+     "key": "fuzzy_word",
+     "name": "Partly matched words",
+     "unit": "partly matched word",
+     "description": "Partly matched words",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 2,
+        "spread": 0.2
+       },
+       "text_out_tokens": {
+        "mean": 3,
+        "spread": 0.2
+       },
+       "editor_minutes": {
+        "mean": 0.02,
+        "spread": 0.4
+       }
+      },
+      "qty": {
+       "mean": 900,
+       "spread": 0.6
+      }
+     }
+    },
+    {
+     "key": "exact_word",
+     "name": "Exact matches",
+     "unit": "exact match",
+     "description": "Exact matches",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "editor_minutes": {
+        "mean": 0.002,
+        "spread": 0.4
+       }
+      },
+      "qty": {
+       "mean": 1200,
+       "spread": 0.6
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "editor_minutes",
+     "tier": "standard",
+     "label": "Post-editor",
+     "provider": "Your team, $15 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 25.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "new_word": {
+       "included": 0,
+       "unit_cents": 4
+      },
+      "fuzzy_word": {
+       "included": 0,
+       "unit_cents": 2
+      },
+      "exact_word": {
+       "included": 0,
+       "unit_cents": 0.5
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 50000,
+     "open": true,
+     "items": {
+      "new_word": {
+       "included": 20000,
+       "unit_cents": 3.6
+      },
+      "fuzzy_word": {
+       "included": 0,
+       "unit_cents": 1.8
+      },
+      "exact_word": {
+       "included": 0,
+       "unit_cents": 0.45
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Harbor Ltd",
+     "email": "billing1@translation-new-client.example",
+     "country": "GB",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "new_word": 0.463,
+       "fuzzy_word": 0.069,
+       "exact_word": 0.069
+      }
+     }
+    },
+    {
+     "name": "Northgate Inc",
+     "email": "billing2@translation-new-client.example",
+     "country": "US",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "new_word": 0.593,
+       "fuzzy_word": 0.089,
+       "exact_word": 0.089
+      }
+     }
+    },
+    {
+     "name": "Bluefin GmbH",
+     "email": "billing3@translation-new-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "new_word": 0.111,
+       "fuzzy_word": 0.017,
+       "exact_word": 0.017
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "camera-hours",
+   "slug": "camera-hours",
+   "idea": "Remote monitoring by the camera-hour",
+   "track": "Usage-Based",
+   "industry": "Remote site monitoring",
+   "name": "Sitewatch Live",
+   "sells": "AI-watched cameras for building sites and warehouses",
+   "unit_label": "camera hours",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "camera_hour",
+     "name": "Camera hours watched",
+     "unit": "camera hour",
+     "description": "Camera hours watched",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "image_in_tokens": {
+        "mean": 5100,
+        "spread": 0.2
+       },
+       "text_out_tokens": {
+        "mean": 100,
+        "spread": 0.3
+       },
+       "review_minutes": {
+        "mean": 2,
+        "spread": 0.5,
+        "chance": 0.01
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "image_in_tokens",
+     "tier": "standard",
+     "label": "Vision model input",
+     "provider": "Example: vision model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 400
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "review_minutes",
+     "tier": "standard",
+     "label": "Night operator",
+     "provider": "Your team, $12 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 20.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "camera_hour": {
+       "included": 0,
+       "unit_cents": 5
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "camera_hour": {
+       "included": 2000,
+       "unit_cents": 4.5
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Kestrel Inc",
+     "email": "billing1@camera-hours-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "camera_hour": 83.333
+      }
+     }
+    },
+    {
+     "name": "Linden Ltd",
+     "email": "billing2@camera-hours-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "camera_hour": 106.667
+      }
+     }
+    },
+    {
+     "name": "Copperleaf GmbH",
+     "email": "billing3@camera-hours-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "camera_hour": 20.0
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "labelling",
+   "slug": "labelling",
+   "idea": "Data labelling paid for on quality",
+   "track": "Usage-Based",
+   "industry": "Data labelling",
+   "name": "Truthset Labs",
+   "sells": "Labels billed only when they pass the client's check",
+   "unit_label": "labels",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "label",
+     "name": "Accepted labels",
+     "unit": "label",
+     "description": "Accepted labels",
+     "recipe": {
+      "failRate": 0.12,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 300,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 40,
+        "spread": 0.3
+       },
+       "labeller_minutes": {
+        "mean": 0.15,
+        "spread": 0.4
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "labeller_minutes",
+     "tier": "standard",
+     "label": "Labeller",
+     "provider": "Your team, $6 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 10.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "label": {
+       "included": 0,
+       "unit_cents": 8
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "label": {
+       "included": 1000,
+       "unit_cents": 7.2
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Stonebridge Inc",
+     "email": "billing1@labelling-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "label": 41.667
+      }
+     }
+    },
+    {
+     "name": "Juniper Ltd",
+     "email": "billing2@labelling-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "label": 53.333
+      }
+     }
+    },
+    {
+     "name": "Maple Row GmbH",
+     "email": "billing3@labelling-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "label": 10.0
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "research-samples",
+   "slug": "research-samples",
+   "idea": "Research work billed by the sample",
+   "track": "Usage-Based",
+   "industry": "Lab research",
+   "name": "Benchline Assays",
+   "sells": "Sample testing for biotech startups",
+   "unit_label": "samples",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "sample",
+     "name": "Samples tested",
+     "unit": "sample",
+     "description": "Samples tested",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "scientist_minutes": {
+        "mean": 4,
+        "spread": 0.3
+       },
+       "materials": {
+        "mean": 1.2,
+        "spread": 0.2
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "scientist_minutes",
+     "tier": "standard",
+     "label": "Lab scientist",
+     "provider": "Your team, $20 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 33.333
+    },
+    {
+     "kind": "materials",
+     "tier": "standard",
+     "label": "Materials",
+     "provider": "Your own purchase price",
+     "unit_label": "dollars",
+     "per": 1,
+     "cents": 100
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "sample": {
+       "included": 0,
+       "unit_cents": 600
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "sample": {
+       "included": 20,
+       "unit_cents": 540.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Riverside Inc",
+     "email": "billing1@research-samples-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "sample": 0.833
+      }
+     }
+    },
+    {
+     "name": "Atlas Ltd",
+     "email": "billing2@research-samples-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "sample": 1.067
+      }
+     }
+    },
+    {
+     "name": "Orchard GmbH",
+     "email": "billing3@research-samples-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "sample": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "device-lab",
+   "slug": "device-lab",
+   "idea": "A device lab on demand",
+   "track": "Usage-Based",
+   "industry": "Device testing lab",
+   "name": "Pocketlab",
+   "sells": "Real phones for app testing, by the minute",
+   "unit_label": "device minutes",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "device_minute",
+     "name": "Device minutes",
+     "unit": "device minute",
+     "description": "Device minutes",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "device_minutes": {
+        "mean": 1,
+        "spread": 0
+       },
+       "compute_hours": {
+        "mean": 0.02,
+        "spread": 0.2
+       }
+      },
+      "qty": {
+       "mean": 25,
+       "spread": 0.5
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "device_minutes",
+     "tier": "standard",
+     "label": "Real phones and tablets",
+     "provider": "Example: device farm",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 2
+    },
+    {
+     "kind": "compute_hours",
+     "tier": "standard",
+     "label": "Cloud machines",
+     "provider": "Example: cloud VM",
+     "unit_label": "hours",
+     "per": 1,
+     "cents": 4
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "device_minute": {
+       "included": 0,
+       "unit_cents": 5
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "device_minute": {
+       "included": 2000,
+       "unit_cents": 4.5
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Harbor Inc",
+     "email": "billing1@device-lab-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "device_minute": 3.333
+      }
+     }
+    },
+    {
+     "name": "Northgate Ltd",
+     "email": "billing2@device-lab-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "device_minute": 4.267
+      }
+     }
+    },
+    {
+     "name": "Bluefin GmbH",
+     "email": "billing3@device-lab-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "device_minute": 0.8
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "medical-coding",
+   "slug": "medical-coding",
+   "idea": "Medical coding billed per chart",
+   "track": "Usage-Based",
+   "industry": "Medical coding",
+   "name": "Chartright",
+   "sells": "Certified coders with an AI first pass",
+   "unit_label": "charts",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "chart",
+     "name": "Coded charts",
+     "unit": "chart",
+     "description": "Coded charts",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 6000,
+        "spread": 0.4
+       },
+       "text_out_tokens": {
+        "mean": 800,
+        "spread": 0.3
+       },
+       "coder_minutes": {
+        "mean": 3,
+        "spread": 0.4
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "coder_minutes",
+     "tier": "standard",
+     "label": "Certified coder",
+     "provider": "Your team, $12 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 20.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "chart": {
+       "included": 0,
+       "unit_cents": 150
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "chart": {
+       "included": 50,
+       "unit_cents": 135.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Kestrel Inc",
+     "email": "billing1@medical-coding-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "chart": 2.083
+      }
+     }
+    },
+    {
+     "name": "Linden Ltd",
+     "email": "billing2@medical-coding-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "chart": 2.667
+      }
+     }
+    },
+    {
+     "name": "Copperleaf GmbH",
+     "email": "billing3@medical-coding-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "chart": 0.5
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "floor-plans",
+   "slug": "floor-plans",
+   "idea": "Floor plans to 3D tours by the square foot",
+   "track": "Usage-Based",
+   "industry": "3D property tours",
+   "name": "Roomscape 3D",
+   "sells": "3D tours from floor plans",
+   "unit_label": "square feet",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "sqft",
+     "name": "Square feet modelled",
+     "unit": "square foot",
+     "description": "Square feet modelled",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "gpu_seconds": {
+        "mean": 0.05,
+        "spread": 0.3
+       },
+       "artist_minutes": {
+        "mean": 0.008,
+        "spread": 0.4
+       }
+      },
+      "qty": {
+       "mean": 1600,
+       "spread": 0.5
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "gpu_seconds",
+     "tier": "standard",
+     "label": "GPU time",
+     "provider": "Example: cloud GPU, $2.50 an hour",
+     "unit_label": "seconds",
+     "per": 1,
+     "cents": 0.07
+    },
+    {
+     "kind": "artist_minutes",
+     "tier": "standard",
+     "label": "3D artist",
+     "provider": "Your team, $10 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 16.667
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "sqft": {
+       "included": 0,
+       "unit_cents": 1
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 20000,
+     "open": true,
+     "items": {
+      "sqft": {
+       "included": 20000,
+       "unit_cents": 0.9
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Stonebridge Inc",
+     "email": "billing1@floor-plans-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "sqft": 0.521
+      }
+     }
+    },
+    {
+     "name": "Juniper LLC",
+     "email": "billing2@floor-plans-client.example",
+     "country": "AE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "sqft": 0.667
+      }
+     }
+    },
+    {
+     "name": "Maple Row Ltd",
+     "email": "billing3@floor-plans-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "sqft": 0.125
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "physio",
+   "slug": "physio",
+   "idea": "Remote physiotherapy billed per completed session",
+   "track": "Usage-Based",
+   "industry": "Remote physiotherapy",
+   "name": "Moveclinic",
+   "sells": "Video physio sessions, billed only when completed",
+   "unit_label": "sessions",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "session",
+     "name": "Completed sessions",
+     "unit": "session",
+     "description": "Completed sessions",
+     "recipe": {
+      "failRate": 0.1,
+      "resources": {
+       "therapist_minutes": {
+        "mean": 30,
+        "spread": 0.1
+       },
+       "compute_hours": {
+        "mean": 0.5,
+        "spread": 0.1
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "therapist_minutes",
+     "tier": "standard",
+     "label": "Physiotherapist",
+     "provider": "Your team, $15 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 25.0
+    },
+    {
+     "kind": "compute_hours",
+     "tier": "standard",
+     "label": "Cloud machines",
+     "provider": "Example: cloud VM",
+     "unit_label": "hours",
+     "per": 1,
+     "cents": 4
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "session": {
+       "included": 0,
+       "unit_cents": 1800
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 20000,
+     "open": true,
+     "items": {
+      "session": {
+       "included": 20,
+       "unit_cents": 1620.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Riverside Inc",
+     "email": "billing1@physio-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "session": 0.833
+      }
+     }
+    },
+    {
+     "name": "Atlas Ltd",
+     "email": "billing2@physio-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "session": 1.067
+      }
+     }
+    },
+    {
+     "name": "Orchard GmbH",
+     "email": "billing3@physio-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "session": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "speaking",
+   "slug": "speaking",
+   "idea": "Language practice billed by the speaking minute",
+   "track": "Usage-Based",
+   "industry": "Language practice",
+   "name": "Talkback",
+   "sells": "AI conversation practice",
+   "unit_label": "speaking minutes",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "speak_minute",
+     "name": "Speaking minutes",
+     "unit": "speaking minute",
+     "description": "Speaking minutes",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "stt_minutes": {
+        "mean": 1,
+        "spread": 0.1
+       },
+       "text_in_tokens": {
+        "mean": 600,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 400,
+        "spread": 0.3
+       },
+       "tts_chars": {
+        "mean": 900,
+        "spread": 0.3
+       }
+      },
+      "qty": {
+       "mean": 12,
+       "spread": 0.5
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "stt_minutes",
+     "tier": "standard",
+     "label": "Speech to text",
+     "provider": "Example: transcription model",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 0.3
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "tts_chars",
+     "tier": "standard",
+     "label": "Text to speech",
+     "provider": "Example: voice model",
+     "unit_label": "characters",
+     "per": 1000000,
+     "cents": 1500
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "speak_minute": {
+       "included": 0,
+       "unit_cents": 5
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "speak_minute": {
+       "included": 2000,
+       "unit_cents": 4.5
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Harbor Inc",
+     "email": "billing1@speaking-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "speak_minute": 6.944
+      }
+     }
+    },
+    {
+     "name": "Northgate Ltd",
+     "email": "billing2@speaking-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "speak_minute": 8.889
+      }
+     }
+    },
+    {
+     "name": "Bluefin GmbH",
+     "email": "billing3@speaking-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "speak_minute": 1.667
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "bookkeeping",
+   "slug": "bookkeeping",
+   "idea": "Bookkeeping billed by the transaction",
+   "track": "Usage-Based",
+   "industry": "Bookkeeping",
+   "name": "Ledgerly",
+   "sells": "Bookkeeping for small firms abroad",
+   "unit_label": "transactions",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "txn",
+     "name": "Transactions booked",
+     "unit": "transaction",
+     "description": "Transactions booked",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 800,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 150,
+        "spread": 0.3
+       },
+       "accountant_minutes": {
+        "mean": 2,
+        "spread": 0.5,
+        "chance": 0.08
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "accountant_minutes",
+     "tier": "standard",
+     "label": "Accountant",
+     "provider": "Your team, $12 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 20.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "txn": {
+       "included": 0,
+       "unit_cents": 15
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "txn": {
+       "included": 500,
+       "unit_cents": 13.5
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Kestrel Inc",
+     "email": "billing1@bookkeeping-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "txn": 20.833
+      }
+     }
+    },
+    {
+     "name": "Linden Ltd",
+     "email": "billing2@bookkeeping-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "txn": 26.667
+      }
+     }
+    },
+    {
+     "name": "Copperleaf GmbH",
+     "email": "billing3@bookkeeping-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "txn": 5.0
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "call-audits",
+   "slug": "call-audits",
+   "idea": "Call quality audits by the call",
+   "track": "Usage-Based",
+   "industry": "Call quality audits",
+   "name": "Scorecall",
+   "sells": "Customer-service calls scored by QA teams",
+   "unit_label": "calls",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "call",
+     "name": "Calls scored",
+     "unit": "call",
+     "description": "Calls scored",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "stt_minutes": {
+        "mean": 6,
+        "spread": 0.4
+       },
+       "text_in_tokens": {
+        "mean": 4000,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 600,
+        "spread": 0.3
+       },
+       "auditor_minutes": {
+        "mean": 3,
+        "spread": 0.4
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "stt_minutes",
+     "tier": "standard",
+     "label": "Speech to text",
+     "provider": "Example: transcription model",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 0.3
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "auditor_minutes",
+     "tier": "standard",
+     "label": "QA auditor",
+     "provider": "Your team, $12 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 20.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "call": {
+       "included": 0,
+       "unit_cents": 150
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly commitment",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "call": {
+       "included": 50,
+       "unit_cents": 135.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Stonebridge Inc",
+     "email": "billing1@call-audits-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "call": 2.083
+      }
+     }
+    },
+    {
+     "name": "Juniper Ltd",
+     "email": "billing2@call-audits-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "call": 2.667
+      }
+     }
+    },
+    {
+     "name": "Maple Row GmbH",
+     "email": "billing3@call-audits-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "call": 0.5
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "patent-search",
+   "slug": "patent-search",
+   "idea": "Patent searches priced by depth",
+   "track": "Usage-Based",
+   "industry": "Patent search",
+   "name": "Priorart",
+   "sells": "Prior-art searches for startups",
+   "unit_label": "searches",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "quick",
+     "name": "Quick searches",
+     "unit": "quick search",
+     "description": "Quick searches",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "lookups": {
+        "mean": 20,
+        "spread": 0.3
+       },
+       "text_in_tokens": {
+        "mean": 30000,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 3000,
+        "spread": 0.3
+       },
+       "analyst_minutes": {
+        "mean": 15,
+        "spread": 0.4
+       }
+      }
+     }
+    },
+    {
+     "key": "deep",
+     "name": "Deep searches",
+     "unit": "deep search",
+     "description": "Deep searches",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "lookups": {
+        "mean": 120,
+        "spread": 0.3
+       },
+       "text_in_tokens": {
+        "mean": 150000,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 12000,
+        "spread": 0.3
+       },
+       "analyst_minutes": {
+        "mean": 150,
+        "spread": 0.3
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "lookups",
+     "tier": "standard",
+     "label": "Paid database lookups",
+     "provider": "Example: data provider",
+     "unit_label": "lookups",
+     "per": 1,
+     "cents": 5
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "analyst_minutes",
+     "tier": "standard",
+     "label": "Patent analyst",
+     "provider": "Your team, $25 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 41.667
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "quick": {
+       "included": 0,
+       "unit_cents": 2500
+      },
+      "deep": {
+       "included": 0,
+       "unit_cents": 18000
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 50000,
+     "open": true,
+     "items": {
+      "quick": {
+       "included": 20,
+       "unit_cents": 2250.0
+      },
+      "deep": {
+       "included": 0,
+       "unit_cents": 16200.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Riverside Inc",
+     "email": "billing1@patent-search-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "quick": 0.833,
+       "deep": 0.125
+      }
+     }
+    },
+    {
+     "name": "Atlas Ltd",
+     "email": "billing2@patent-search-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "quick": 1.067,
+       "deep": 0.16
+      }
+     }
+    },
+    {
+     "name": "Orchard GmbH",
+     "email": "billing3@patent-search-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "quick": 0.2,
+       "deep": 0.03
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "cold-storage",
+   "slug": "cold-storage",
+   "idea": "Port cold storage billed by the pallet-day",
+   "track": "Usage-Based",
+   "industry": "Cold storage",
+   "name": "Portchill",
+   "sells": "Cold storage at the port, by the pallet-day",
+   "unit_label": "pallet days",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "pallet_day",
+     "name": "Pallet days",
+     "unit": "pallet day",
+     "description": "Pallet days",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "energy_kwh": {
+        "mean": 2.5,
+        "spread": 0.2
+       },
+       "handler_minutes": {
+        "mean": 0.5,
+        "spread": 0.3
+       }
+      },
+      "qty": {
+       "mean": 20,
+       "spread": 0.4
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "energy_kwh",
+     "tier": "standard",
+     "label": "Electricity",
+     "provider": "Example: grid tariff",
+     "unit_label": "kWh",
+     "per": 1,
+     "cents": 15
+    },
+    {
+     "kind": "handler_minutes",
+     "tier": "standard",
+     "label": "Warehouse handler",
+     "provider": "Your team, $4 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 6.667
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "pallet_day": {
+       "included": 0,
+       "unit_cents": 90
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "pallet_day": {
+       "included": 200,
+       "unit_cents": 81.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Harbor BV",
+     "email": "billing1@cold-storage-client.example",
+     "country": "NL",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "pallet_day": 0.417
+      }
+     }
+    },
+    {
+     "name": "Northgate LLC",
+     "email": "billing2@cold-storage-client.example",
+     "country": "AE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "pallet_day": 0.533
+      }
+     }
+    },
+    {
+     "name": "Bluefin Pte",
+     "email": "billing3@cold-storage-client.example",
+     "country": "SG",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "pallet_day": 0.1
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "code-review",
+   "slug": "code-review",
+   "idea": "Code review by the pull request",
+   "track": "Usage-Based",
+   "industry": "Code review",
+   "name": "Reviewly",
+   "sells": "Senior code review per pull request",
+   "unit_label": "pull requests",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "pr",
+     "name": "Pull requests reviewed",
+     "unit": "pull request",
+     "description": "Pull requests reviewed",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 20000,
+        "spread": 0.5
+       },
+       "text_out_tokens": {
+        "mean": 2000,
+        "spread": 0.4
+       },
+       "engineer_minutes": {
+        "mean": 25,
+        "spread": 0.5
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "engineer_minutes",
+     "tier": "standard",
+     "label": "Senior engineer",
+     "provider": "Your team, $30 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 50.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "pr": {
+       "included": 0,
+       "unit_cents": 2500
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 50000,
+     "open": true,
+     "items": {
+      "pr": {
+       "included": 20,
+       "unit_cents": 2250.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Kestrel Inc",
+     "email": "billing1@code-review-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "pr": 0.833
+      }
+     }
+    },
+    {
+     "name": "Linden Ltd",
+     "email": "billing2@code-review-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "pr": 1.067
+      }
+     }
+    },
+    {
+     "name": "Copperleaf GmbH",
+     "email": "billing3@code-review-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "pr": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "trial-recruitment",
+   "slug": "trial-recruitment",
+   "idea": "Clinical trial recruitment billed per patient",
+   "track": "Usage-Based",
+   "industry": "Trial recruitment",
+   "name": "Enrolwell",
+   "sells": "Patients screened and enrolled for trials",
+   "unit_label": "patients",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "patient",
+     "name": "Patients enrolled",
+     "unit": "patient",
+     "description": "Patients enrolled",
+     "recipe": {
+      "failRate": 0.25,
+      "resources": {
+       "coordinator_minutes": {
+        "mean": 240,
+        "spread": 0.4
+       },
+       "text_in_tokens": {
+        "mean": 40000,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 4000,
+        "spread": 0.3
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "coordinator_minutes",
+     "tier": "standard",
+     "label": "Trial coordinator",
+     "provider": "Your team, $18 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 30.0
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "patient": {
+       "included": 0,
+       "unit_cents": 35000
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 500000,
+     "open": true,
+     "items": {
+      "patient": {
+       "included": 20,
+       "unit_cents": 31500.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Stonebridge Inc",
+     "email": "billing1@trial-recruitment-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "patient": 0.833
+      }
+     }
+    },
+    {
+     "name": "Juniper Ltd",
+     "email": "billing2@trial-recruitment-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "patient": 1.067
+      }
+     }
+    },
+    {
+     "name": "Maple Row GmbH",
+     "email": "billing3@trial-recruitment-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "patient": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "lab-dips",
+   "slug": "lab-dips",
+   "idea": "Colour samples for fashion brands, billed per lab dip",
+   "track": "Usage-Based",
+   "industry": "Textile colour matching",
+   "name": "Dyeproof",
+   "sells": "Lab dips for fashion brands",
+   "unit_label": "lab dips",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "dip",
+     "name": "Lab dips",
+     "unit": "lab dip",
+     "description": "Lab dips",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "materials": {
+        "mean": 3,
+        "spread": 0.3
+       },
+       "technician_minutes": {
+        "mean": 20,
+        "spread": 0.3
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "materials",
+     "tier": "standard",
+     "label": "Materials",
+     "provider": "Your own purchase price",
+     "unit_label": "dollars",
+     "per": 1,
+     "cents": 100
+    },
+    {
+     "kind": "technician_minutes",
+     "tier": "standard",
+     "label": "Dye technician",
+     "provider": "Your team, $6 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 10.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "dip": {
+       "included": 0,
+       "unit_cents": 1500
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 20000,
+     "open": true,
+     "items": {
+      "dip": {
+       "included": 20,
+       "unit_cents": 1350.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Riverside Ltd",
+     "email": "billing1@lab-dips-client.example",
+     "country": "GB",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "dip": 0.833
+      }
+     }
+    },
+    {
+     "name": "Atlas GmbH",
+     "email": "billing2@lab-dips-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "dip": 1.067
+      }
+     }
+    },
+    {
+     "name": "Orchard SAS",
+     "email": "billing3@lab-dips-client.example",
+     "country": "FR",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "dip": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "security-testing",
+   "slug": "security-testing",
+   "idea": "Security testing by the endpoint",
+   "track": "Usage-Based",
+   "industry": "Security testing",
+   "name": "Endpointer",
+   "sells": "API security tests per endpoint",
+   "unit_label": "endpoints",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "endpoint",
+     "name": "Endpoints tested",
+     "unit": "endpoint",
+     "description": "Endpoints tested",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "compute_hours": {
+        "mean": 0.5,
+        "spread": 0.3
+       },
+       "text_in_tokens": {
+        "mean": 15000,
+        "spread": 0.4
+       },
+       "text_out_tokens": {
+        "mean": 2000,
+        "spread": 0.4
+       },
+       "tester_minutes": {
+        "mean": 10,
+        "spread": 0.5
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "compute_hours",
+     "tier": "standard",
+     "label": "Cloud machines",
+     "provider": "Example: cloud VM",
+     "unit_label": "hours",
+     "per": 1,
+     "cents": 4
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "tester_minutes",
+     "tier": "standard",
+     "label": "Security tester",
+     "provider": "Your team, $25 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 41.667
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "endpoint": {
+       "included": 0,
+       "unit_cents": 1200
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 20000,
+     "open": true,
+     "items": {
+      "endpoint": {
+       "included": 20,
+       "unit_cents": 1080.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Harbor Inc",
+     "email": "billing1@security-testing-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "endpoint": 0.833
+      }
+     }
+    },
+    {
+     "name": "Northgate Ltd",
+     "email": "billing2@security-testing-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "endpoint": 1.067
+      }
+     }
+    },
+    {
+     "name": "Bluefin GmbH",
+     "email": "billing3@security-testing-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "endpoint": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "freight-docs",
+   "slug": "freight-docs",
+   "idea": "Freight document checks per shipment",
+   "track": "Usage-Based",
+   "industry": "Freight documents",
+   "name": "Docksure",
+   "sells": "Shipping documents checked before they sail",
+   "unit_label": "shipments",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "shipment",
+     "name": "Shipments checked",
+     "unit": "shipment",
+     "description": "Shipments checked",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "image_in_tokens": {
+        "mean": 6000,
+        "spread": 0.4
+       },
+       "text_in_tokens": {
+        "mean": 3000,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 800,
+        "spread": 0.3
+       },
+       "checker_minutes": {
+        "mean": 6,
+        "spread": 0.4,
+        "chance": 0.15
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "image_in_tokens",
+     "tier": "standard",
+     "label": "Vision model input",
+     "provider": "Example: vision model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 400
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "checker_minutes",
+     "tier": "standard",
+     "label": "Trade documents checker",
+     "provider": "Your team, $10 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 16.667
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "shipment": {
+       "included": 0,
+       "unit_cents": 300
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "shipment": {
+       "included": 20,
+       "unit_cents": 270.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Kestrel BV",
+     "email": "billing1@freight-docs-client.example",
+     "country": "NL",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "shipment": 0.833
+      }
+     }
+    },
+    {
+     "name": "Linden Inc",
+     "email": "billing2@freight-docs-client.example",
+     "country": "US",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "shipment": 1.067
+      }
+     }
+    },
+    {
+     "name": "Copperleaf Pte",
+     "email": "billing3@freight-docs-client.example",
+     "country": "SG",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "shipment": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "ship-simulator",
+   "slug": "ship-simulator",
+   "idea": "Ship-bridge simulators rented by the hour",
+   "track": "Usage-Based",
+   "industry": "Simulator training",
+   "name": "Bridgeroom",
+   "sells": "Ship-bridge simulator time for crews",
+   "unit_label": "simulator hours",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "sim_hour",
+     "name": "Simulator hours",
+     "unit": "simulator hour",
+     "description": "Simulator hours",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "compute_hours": {
+        "mean": 30,
+        "spread": 0.1
+       },
+       "instructor_minutes": {
+        "mean": 60,
+        "spread": 0.1
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "compute_hours",
+     "tier": "standard",
+     "label": "Cloud machines",
+     "provider": "Example: cloud VM",
+     "unit_label": "hours",
+     "per": 1,
+     "cents": 4
+    },
+    {
+     "kind": "instructor_minutes",
+     "tier": "standard",
+     "label": "Master mariner instructor",
+     "provider": "Your team, $20 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 33.333
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "sim_hour": {
+       "included": 0,
+       "unit_cents": 4500
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 50000,
+     "open": true,
+     "items": {
+      "sim_hour": {
+       "included": 20,
+       "unit_cents": 4050.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Stonebridge Ltd",
+     "email": "billing1@ship-simulator-client.example",
+     "country": "GB",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "sim_hour": 0.833
+      }
+     }
+    },
+    {
+     "name": "Juniper AS",
+     "email": "billing2@ship-simulator-client.example",
+     "country": "NO",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "sim_hour": 1.067
+      }
+     }
+    },
+    {
+     "name": "Maple Row Pte",
+     "email": "billing3@ship-simulator-client.example",
+     "country": "SG",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "sim_hour": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "interpreters",
+   "slug": "interpreters",
+   "idea": "Interpreters for Indian languages, billed by the minute",
+   "track": "Usage-Based",
+   "industry": "Phone interpreting",
+   "name": "Saathi Interpret",
+   "sells": "Indian-language interpreters on call",
+   "unit_label": "minutes",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "interp_minute",
+     "name": "Interpreting minutes",
+     "unit": "minute",
+     "description": "Interpreting minutes",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "interpreter_minutes": {
+        "mean": 1,
+        "spread": 0
+       },
+       "phone_minutes": {
+        "mean": 1,
+        "spread": 0
+       }
+      },
+      "qty": {
+       "mean": 14,
+       "spread": 0.6
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "interpreter_minutes",
+     "tier": "standard",
+     "label": "Interpreter",
+     "provider": "Your team, $20 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 33.333
+    },
+    {
+     "kind": "phone_minutes",
+     "tier": "standard",
+     "label": "Phone line",
+     "provider": "Example: telephony provider",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 1.3
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "interp_minute": {
+       "included": 0,
+       "unit_cents": 90
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "interp_minute": {
+       "included": 200,
+       "unit_cents": 81.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Riverside Ltd",
+     "email": "billing1@interpreters-client.example",
+     "country": "GB",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "interp_minute": 0.595
+      }
+     }
+    },
+    {
+     "name": "Atlas Inc",
+     "email": "billing2@interpreters-client.example",
+     "country": "US",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "interp_minute": 0.762
+      }
+     }
+    },
+    {
+     "name": "Orchard Co",
+     "email": "billing3@interpreters-client.example",
+     "country": "CA",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "interp_minute": 0.143
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "accessibility",
+   "slug": "accessibility",
+   "idea": "Accessibility fixes, priced per page",
+   "track": "Micro-Transactions",
+   "industry": "Web accessibility",
+   "name": "Fixpage",
+   "sells": "Accessibility fixes per page",
+   "unit_label": "pages",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "page",
+     "name": "Pages fixed",
+     "unit": "page",
+     "description": "Pages fixed",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 5000,
+        "spread": 0.4
+       },
+       "text_out_tokens": {
+        "mean": 1500,
+        "spread": 0.4
+       },
+       "developer_minutes": {
+        "mean": 3,
+        "spread": 0.5
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "developer_minutes",
+     "tier": "standard",
+     "label": "Front-end developer",
+     "provider": "Your team, $15 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 25.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "page": {
+       "included": 0,
+       "unit_cents": 200
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "page": {
+       "included": 50,
+       "unit_cents": 180.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Harbor Inc",
+     "email": "billing1@accessibility-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "page": 2.083
+      }
+     }
+    },
+    {
+     "name": "Northgate Ltd",
+     "email": "billing2@accessibility-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "page": 2.667
+      }
+     }
+    },
+    {
+     "name": "Bluefin GmbH",
+     "email": "billing3@accessibility-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "page": 0.5
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "regulation-checks",
+   "slug": "regulation-checks",
+   "idea": "Regulation checks, priced per query",
+   "track": "Micro-Transactions",
+   "industry": "Regulation lookups",
+   "name": "Rulecheck",
+   "sells": "Indian regulation answers for firms abroad",
+   "unit_label": "queries",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "query",
+     "name": "Queries answered",
+     "unit": "query",
+     "description": "Queries answered",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 12000,
+        "spread": 0.4
+       },
+       "text_out_tokens": {
+        "mean": 800,
+        "spread": 0.3
+       },
+       "lookups": {
+        "mean": 2,
+        "spread": 0.5
+       },
+       "lawyer_minutes": {
+        "mean": 10,
+        "spread": 0.5,
+        "chance": 0.03
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "lookups",
+     "tier": "standard",
+     "label": "Paid database lookups",
+     "provider": "Example: data provider",
+     "unit_label": "lookups",
+     "per": 1,
+     "cents": 5
+    },
+    {
+     "kind": "lawyer_minutes",
+     "tier": "standard",
+     "label": "Lawyer review",
+     "provider": "Your team, $40 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 66.667
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "query": {
+       "included": 0,
+       "unit_cents": 50
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "query": {
+       "included": 200,
+       "unit_cents": 45.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Kestrel Inc",
+     "email": "billing1@regulation-checks-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "query": 8.333
+      }
+     }
+    },
+    {
+     "name": "Linden Ltd",
+     "email": "billing2@regulation-checks-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "query": 10.667
+      }
+     }
+    },
+    {
+     "name": "Copperleaf GmbH",
+     "email": "billing3@regulation-checks-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "query": 2.0
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "real-mail",
+   "slug": "real-mail",
+   "idea": "Real mail, ordered by API",
+   "track": "Micro-Transactions",
+   "industry": "Mail by API",
+   "name": "Postbox API",
+   "sells": "Printed letters sent by API",
+   "unit_label": "letters",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "letter",
+     "name": "Letters sent",
+     "unit": "letter",
+     "description": "Letters sent",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "postage": {
+        "mean": 1,
+        "spread": 0
+       },
+       "text_in_tokens": {
+        "mean": 500,
+        "spread": 0.3
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "postage",
+     "tier": "standard",
+     "label": "Print and postage",
+     "provider": "Example: print and mail partner",
+     "unit_label": "letters",
+     "per": 1,
+     "cents": 87
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "letter": {
+       "included": 0,
+       "unit_cents": 160
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "letter": {
+       "included": 50,
+       "unit_cents": 144.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Stonebridge Inc",
+     "email": "billing1@real-mail-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "letter": 2.083
+      }
+     }
+    },
+    {
+     "name": "Juniper Ltd",
+     "email": "billing2@real-mail-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "letter": 2.667
+      }
+     }
+    },
+    {
+     "name": "Maple Row GmbH",
+     "email": "billing3@real-mail-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "letter": 0.5
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "certified-translation",
+   "slug": "certified-translation",
+   "idea": "Certified translations by the page",
+   "track": "Micro-Transactions",
+   "industry": "Certified translation",
+   "name": "Sealed Translate",
+   "sells": "Certified translations of Indian documents",
+   "unit_label": "pages",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "cpage",
+     "name": "Certified pages",
+     "unit": "page",
+     "description": "Certified pages",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 1000,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 1200,
+        "spread": 0.3
+       },
+       "translator_minutes": {
+        "mean": 20,
+        "spread": 0.4
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "translator_minutes",
+     "tier": "standard",
+     "label": "Sworn translator",
+     "provider": "Your team, $12 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 20.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "cpage": {
+       "included": 0,
+       "unit_cents": 1200
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 20000,
+     "open": true,
+     "items": {
+      "cpage": {
+       "included": 20,
+       "unit_cents": 1080.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Riverside Inc",
+     "email": "billing1@certified-translation-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "cpage": 0.833
+      }
+     }
+    },
+    {
+     "name": "Atlas Ltd",
+     "email": "billing2@certified-translation-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "cpage": 1.067
+      }
+     }
+    },
+    {
+     "name": "Orchard GmbH",
+     "email": "billing3@certified-translation-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "cpage": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "quality-checks",
+   "slug": "quality-checks",
+   "idea": "Remote quality checks, priced per item",
+   "track": "Micro-Transactions",
+   "industry": "Remote inspections",
+   "name": "Inspectline",
+   "sells": "Factory items checked over video",
+   "unit_label": "items",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "item",
+     "name": "Items checked",
+     "unit": "item",
+     "description": "Items checked",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "inspector_minutes": {
+        "mean": 2,
+        "spread": 0.4
+       },
+       "image_in_tokens": {
+        "mean": 1500,
+        "spread": 0.3
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "inspector_minutes",
+     "tier": "standard",
+     "label": "Inspector",
+     "provider": "Your team, $8 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 13.333
+    },
+    {
+     "kind": "image_in_tokens",
+     "tier": "standard",
+     "label": "Vision model input",
+     "provider": "Example: vision model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 400
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "item": {
+       "included": 0,
+       "unit_cents": 90
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "item": {
+       "included": 100,
+       "unit_cents": 81.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Harbor Inc",
+     "email": "billing1@quality-checks-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "item": 4.167
+      }
+     }
+    },
+    {
+     "name": "Northgate Ltd",
+     "email": "billing2@quality-checks-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "item": 5.333
+      }
+     }
+    },
+    {
+     "name": "Bluefin GmbH",
+     "email": "billing3@quality-checks-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "item": 1.0
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "localisation-checks",
+   "slug": "localisation-checks",
+   "idea": "Localisation checks by the screen",
+   "track": "Micro-Transactions",
+   "industry": "Localisation QA",
+   "name": "Screencheck",
+   "sells": "Translated app screens checked by native speakers",
+   "unit_label": "screens",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "screen",
+     "name": "Screens checked",
+     "unit": "screen",
+     "description": "Screens checked",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "image_in_tokens": {
+        "mean": 1500,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 300,
+        "spread": 0.3
+       },
+       "linguist_minutes": {
+        "mean": 1.5,
+        "spread": 0.4
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "image_in_tokens",
+     "tier": "standard",
+     "label": "Vision model input",
+     "provider": "Example: vision model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 400
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "linguist_minutes",
+     "tier": "standard",
+     "label": "Native linguist",
+     "provider": "Your team, $10 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 16.667
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "screen": {
+       "included": 0,
+       "unit_cents": 60
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "screen": {
+       "included": 200,
+       "unit_cents": 54.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Kestrel Inc",
+     "email": "billing1@localisation-checks-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "screen": 8.333
+      }
+     }
+    },
+    {
+     "name": "Linden Ltd",
+     "email": "billing2@localisation-checks-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "screen": 10.667
+      }
+     }
+    },
+    {
+     "name": "Copperleaf GmbH",
+     "email": "billing3@localisation-checks-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "screen": 2.0
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "plagiarism",
+   "slug": "plagiarism",
+   "idea": "Plagiarism checks for Indian-language text",
+   "track": "Micro-Transactions",
+   "industry": "Plagiarism checks",
+   "name": "Originl",
+   "sells": "Plagiarism checks for Indian-language writing",
+   "unit_label": "checks",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "check",
+     "name": "Documents checked",
+     "unit": "check",
+     "description": "Documents checked",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 8000,
+        "spread": 0.5
+       },
+       "lookups": {
+        "mean": 0.5,
+        "spread": 0.4
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "lookups",
+     "tier": "standard",
+     "label": "Paid database lookups",
+     "provider": "Example: data provider",
+     "unit_label": "lookups",
+     "per": 1,
+     "cents": 5
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "check": {
+       "included": 0,
+       "unit_cents": 20
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "check": {
+       "included": 500,
+       "unit_cents": 18.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Stonebridge Inc",
+     "email": "billing1@plagiarism-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "check": 20.833
+      }
+     }
+    },
+    {
+     "name": "Juniper Ltd",
+     "email": "billing2@plagiarism-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "check": 26.667
+      }
+     }
+    },
+    {
+     "name": "Maple Row GmbH",
+     "email": "billing3@plagiarism-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "check": 5.0
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "chess-reviews",
+   "slug": "chess-reviews",
+   "idea": "Chess game reviews by the game",
+   "track": "Micro-Transactions",
+   "industry": "Chess coaching",
+   "name": "Gambit Review",
+   "sells": "Game reviews by engine and coach",
+   "unit_label": "games",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "game",
+     "name": "Games reviewed",
+     "unit": "game",
+     "description": "Games reviewed",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "gpu_seconds": {
+        "mean": 20,
+        "spread": 0.3
+       },
+       "text_in_tokens": {
+        "mean": 2000,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 1200,
+        "spread": 0.3
+       },
+       "coach_minutes": {
+        "mean": 8,
+        "spread": 0.4,
+        "chance": 0.1
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "gpu_seconds",
+     "tier": "standard",
+     "label": "GPU time",
+     "provider": "Example: cloud GPU, $2.50 an hour",
+     "unit_label": "seconds",
+     "per": 1,
+     "cents": 0.07
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "coach_minutes",
+     "tier": "standard",
+     "label": "Chess coach",
+     "provider": "Your team, $12 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 20.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "game": {
+       "included": 0,
+       "unit_cents": 50
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "game": {
+       "included": 200,
+       "unit_cents": 45.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Riverside Inc",
+     "email": "billing1@chess-reviews-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "game": 8.333
+      }
+     }
+    },
+    {
+     "name": "Atlas Ltd",
+     "email": "billing2@chess-reviews-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "game": 10.667
+      }
+     }
+    },
+    {
+     "name": "Orchard GmbH",
+     "email": "billing3@chess-reviews-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "game": 2.0
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "name-pronunciation",
+   "slug": "name-pronunciation",
+   "idea": "Indian name pronunciation by the name",
+   "track": "Micro-Transactions",
+   "industry": "Name pronunciation",
+   "name": "Saynames",
+   "sells": "Audio guides to Indian names for HR teams",
+   "unit_label": "names",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "name",
+     "name": "Names voiced",
+     "unit": "name",
+     "description": "Names voiced",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "tts_chars": {
+        "mean": 40,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 80,
+        "spread": 0.3
+       },
+       "linguist_minutes": {
+        "mean": 1,
+        "spread": 0.4,
+        "chance": 0.2
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "tts_chars",
+     "tier": "standard",
+     "label": "Text to speech",
+     "provider": "Example: voice model",
+     "unit_label": "characters",
+     "per": 1000000,
+     "cents": 1500
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "linguist_minutes",
+     "tier": "standard",
+     "label": "Linguist check",
+     "provider": "Your team, $10 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 16.667
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "name": {
+       "included": 0,
+       "unit_cents": 10
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "name": {
+       "included": 1000,
+       "unit_cents": 9.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Harbor Inc",
+     "email": "billing1@name-pronunciation-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "name": 41.667
+      }
+     }
+    },
+    {
+     "name": "Northgate Ltd",
+     "email": "billing2@name-pronunciation-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "name": 53.333
+      }
+     }
+    },
+    {
+     "name": "Bluefin GmbH",
+     "email": "billing3@name-pronunciation-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "name": 10.0
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "coaching-clips",
+   "slug": "coaching-clips",
+   "idea": "Coaching feedback by the clip",
+   "track": "Micro-Transactions",
+   "industry": "Sports coaching",
+   "name": "Clipcoach",
+   "sells": "Coach feedback on uploaded clips",
+   "unit_label": "clips",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "clip",
+     "name": "Clips reviewed",
+     "unit": "clip",
+     "description": "Clips reviewed",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "image_in_tokens": {
+        "mean": 20000,
+        "spread": 0.4
+       },
+       "text_out_tokens": {
+        "mean": 600,
+        "spread": 0.3
+       },
+       "coach_minutes": {
+        "mean": 5,
+        "spread": 0.4
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "image_in_tokens",
+     "tier": "standard",
+     "label": "Vision model input",
+     "provider": "Example: vision model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 400
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "coach_minutes",
+     "tier": "standard",
+     "label": "Coach",
+     "provider": "Your team, $15 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 25.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "clip": {
+       "included": 0,
+       "unit_cents": 500
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 10000,
+     "open": true,
+     "items": {
+      "clip": {
+       "included": 20,
+       "unit_cents": 450.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Kestrel Inc",
+     "email": "billing1@coaching-clips-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "clip": 0.833
+      }
+     }
+    },
+    {
+     "name": "Linden Ltd",
+     "email": "billing2@coaching-clips-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "clip": 1.067
+      }
+     }
+    },
+    {
+     "name": "Copperleaf GmbH",
+     "email": "billing3@coaching-clips-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "clip": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "bug-repro",
+   "slug": "bug-repro",
+   "idea": "Bug reproduction by the bug",
+   "track": "Micro-Transactions",
+   "industry": "Bug reproduction",
+   "name": "Reprokit",
+   "sells": "Bugs reproduced on real devices",
+   "unit_label": "bugs",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "bug",
+     "name": "Bugs reproduced",
+     "unit": "bug",
+     "description": "Bugs reproduced",
+     "recipe": {
+      "failRate": 0.2,
+      "resources": {
+       "tester_minutes": {
+        "mean": 40,
+        "spread": 0.5
+       },
+       "device_minutes": {
+        "mean": 30,
+        "spread": 0.5
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "tester_minutes",
+     "tier": "standard",
+     "label": "QA tester",
+     "provider": "Your team, $8 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 13.333
+    },
+    {
+     "kind": "device_minutes",
+     "tier": "standard",
+     "label": "Real phones and tablets",
+     "provider": "Example: device farm",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 2
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "bug": {
+       "included": 0,
+       "unit_cents": 3000
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 50000,
+     "open": true,
+     "items": {
+      "bug": {
+       "included": 20,
+       "unit_cents": 2700.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Stonebridge Inc",
+     "email": "billing1@bug-repro-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "bug": 0.833
+      }
+     }
+    },
+    {
+     "name": "Juniper Ltd",
+     "email": "billing2@bug-repro-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "bug": 1.067
+      }
+     }
+    },
+    {
+     "name": "Maple Row GmbH",
+     "email": "billing3@bug-repro-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "bug": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "address-cleaning",
+   "slug": "address-cleaning",
+   "idea": "Indian addresses, cleaned before you ship",
+   "track": "Micro-Transactions",
+   "industry": "Address cleaning",
+   "name": "Pincode Clean",
+   "sells": "Indian addresses checked before shipping",
+   "unit_label": "addresses",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "address",
+     "name": "Addresses cleaned",
+     "unit": "address",
+     "description": "Addresses cleaned",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "text_in_tokens": {
+        "mean": 300,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 80,
+        "spread": 0.3
+       },
+       "lookups": {
+        "mean": 0.1,
+        "spread": 0.3
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    },
+    {
+     "kind": "lookups",
+     "tier": "standard",
+     "label": "Paid database lookups",
+     "provider": "Example: data provider",
+     "unit_label": "lookups",
+     "per": 1,
+     "cents": 5
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "address": {
+       "included": 0,
+       "unit_cents": 3
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "address": {
+       "included": 2000,
+       "unit_cents": 2.7
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Riverside Inc",
+     "email": "billing1@address-cleaning-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "address": 83.333
+      }
+     }
+    },
+    {
+     "name": "Atlas Ltd",
+     "email": "billing2@address-cleaning-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "address": 106.667
+      }
+     }
+    },
+    {
+     "name": "Orchard GmbH",
+     "email": "billing3@address-cleaning-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "address": 20.0
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "due-diligence",
+   "slug": "due-diligence",
+   "idea": "Company due diligence for the price of a coffee",
+   "track": "Micro-Transactions",
+   "industry": "Company checks",
+   "name": "Kyc Coffee",
+   "sells": "Indian company reports for buyers abroad",
+   "unit_label": "reports",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "report",
+     "name": "Company reports",
+     "unit": "report",
+     "description": "Company reports",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "lookups": {
+        "mean": 8,
+        "spread": 0.3
+       },
+       "text_in_tokens": {
+        "mean": 15000,
+        "spread": 0.3
+       },
+       "text_out_tokens": {
+        "mean": 2000,
+        "spread": 0.3
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "lookups",
+     "tier": "standard",
+     "label": "Paid database lookups",
+     "provider": "Example: data provider",
+     "unit_label": "lookups",
+     "per": 1,
+     "cents": 5
+    },
+    {
+     "kind": "text_in_tokens",
+     "tier": "standard",
+     "label": "Text model input",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 250
+    },
+    {
+     "kind": "text_out_tokens",
+     "tier": "standard",
+     "label": "Text model output",
+     "provider": "Example: standard text model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 1000
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "report": {
+       "included": 0,
+       "unit_cents": 400
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 5000,
+     "open": true,
+     "items": {
+      "report": {
+       "included": 20,
+       "unit_cents": 360.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Harbor Inc",
+     "email": "billing1@due-diligence-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "report": 0.833
+      }
+     }
+    },
+    {
+     "name": "Northgate Ltd",
+     "email": "billing2@due-diligence-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "report": 1.067
+      }
+     }
+    },
+    {
+     "name": "Bluefin GmbH",
+     "email": "billing3@due-diligence-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "report": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "portrait-sketches",
+   "slug": "portrait-sketches",
+   "idea": "Portrait sketches from a photo, by the sketch",
+   "track": "Micro-Transactions",
+   "industry": "Portrait art",
+   "name": "Sketchwala",
+   "sells": "Hand-drawn portraits from a photo",
+   "unit_label": "sketches",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "sketch",
+     "name": "Sketches",
+     "unit": "sketch",
+     "description": "Sketches",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "artist_minutes": {
+        "mean": 45,
+        "spread": 0.3
+       },
+       "image_in_tokens": {
+        "mean": 1500,
+        "spread": 0.2
+       }
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "artist_minutes",
+     "tier": "standard",
+     "label": "Artist",
+     "provider": "Your team, $10 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 16.667
+    },
+    {
+     "kind": "image_in_tokens",
+     "tier": "standard",
+     "label": "Vision model input",
+     "provider": "Example: vision model",
+     "unit_label": "tokens",
+     "per": 1000000,
+     "cents": 400
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "sketch": {
+       "included": 0,
+       "unit_cents": 1500
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 20000,
+     "open": true,
+     "items": {
+      "sketch": {
+       "included": 20,
+       "unit_cents": 1350.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Kestrel Inc",
+     "email": "billing1@portrait-sketches-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "sketch": 0.833
+      }
+     }
+    },
+    {
+     "name": "Linden Ltd",
+     "email": "billing2@portrait-sketches-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "sketch": 1.067
+      }
+     }
+    },
+    {
+     "name": "Copperleaf GmbH",
+     "email": "billing3@portrait-sketches-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "sketch": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  },
+  {
+   "template": "language-datasets",
+   "slug": "language-datasets",
+   "idea": "Indian-language datasets sold by the sample",
+   "track": "Micro-Transactions",
+   "industry": "AI training data",
+   "name": "Bhasha Data",
+   "sells": "Speech and text samples in Indian languages",
+   "unit_label": "samples",
+   "target_margin": 50,
+   "notice_days": 30,
+   "suggest_mode": "ask",
+   "min_saving_cents": 100,
+   "fee_pct": 2.9,
+   "fee_fixed_cents": 30,
+   "min_charge_cents": 50,
+   "max_fee_share": 6,
+   "items": [
+    {
+     "key": "dsample",
+     "name": "Samples",
+     "unit": "sample",
+     "description": "Samples",
+     "recipe": {
+      "failRate": 0.04,
+      "resources": {
+       "contributor_pay": {
+        "mean": 1,
+        "spread": 0.2
+       },
+       "review_minutes": {
+        "mean": 0.3,
+        "spread": 0.4
+       }
+      },
+      "qty": {
+       "mean": 500,
+       "spread": 0.5
+      }
+     }
+    }
+   ],
+   "rates": [
+    {
+     "kind": "contributor_pay",
+     "tier": "standard",
+     "label": "Speaker payments",
+     "provider": "Paid to contributors",
+     "unit_label": "samples",
+     "per": 1,
+     "cents": 18
+    },
+    {
+     "kind": "review_minutes",
+     "tier": "standard",
+     "label": "Data reviewer",
+     "provider": "Your team, $6 an hour",
+     "unit_label": "minutes",
+     "per": 1,
+     "cents": 10.0
+    }
+   ],
+   "plans": [
+    {
+     "key": "payg",
+     "name": "Pay as you go",
+     "base_cents": 0,
+     "open": true,
+     "items": {
+      "dsample": {
+       "included": 0,
+       "unit_cents": 60
+      }
+     }
+    },
+    {
+     "key": "monthly",
+     "name": "Monthly",
+     "base_cents": 500000,
+     "open": true,
+     "items": {
+      "dsample": {
+       "included": 10000,
+       "unit_cents": 54.0
+      }
+     }
+    }
+   ],
+   "customers": [
+    {
+     "name": "Stonebridge Inc",
+     "email": "billing1@language-datasets-client.example",
+     "country": "US",
+     "plan": "monthly",
+     "profile": {
+      "daily": {
+       "dsample": 0.833
+      }
+     }
+    },
+    {
+     "name": "Juniper Ltd",
+     "email": "billing2@language-datasets-client.example",
+     "country": "GB",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "dsample": 1.067
+      }
+     }
+    },
+    {
+     "name": "Maple Row GmbH",
+     "email": "billing3@language-datasets-client.example",
+     "country": "DE",
+     "plan": "payg",
+     "profile": {
+      "daily": {
+       "dsample": 0.2
+      },
+      "size": 3.5
+     }
+    }
+   ]
+  }
+ ]
+}

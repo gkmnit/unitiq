@@ -1,0 +1,22 @@
+{
+ "_about": "The guided scenarios on the login page. Each one logs in as a demo person and opens a page. Uses the demo password.",
+ "password": "Password@123",
+ "scenarios": [
+  {"title": "See every company at a glance", "who": "You, the UnitIQ owner", "email": "admin@unitiq.local", "go": "home",
+   "steps": ["Each row is one company, industry first: revenue, what it costs to serve, profit and your fee.", "Tap a company to see its customers.", "Tap Industry library to start any idea from the organisers' list."]},
+  {"title": "Start any idea from the organisers' list", "who": "You, the UnitIQ owner", "email": "admin@unitiq.local", "go": "library",
+   "steps": ["Pick any idea and tap Try it. Press OK at the password box.", "A few seconds later it is a working company in Stripe with three customers.", "Look for the customer marked Losing money and the one marked Save them money."]},
+  {"title": "Find the customers who lose you money", "who": "Finance team at an AI writing company", "email": "finance@draftloom.example", "go": "company:draftloom",
+   "steps": ["Red badges are customers who cost more than they pay.", "Tap Emil Novak to see why, and what UnitIQ suggests.", "Tap Pricing to see what one credit really costs."]},
+  {"title": "Watch a month of billing happen", "who": "Finance team at a video dubbing studio", "email": "finance@dubline.example", "go": "company:dubline",
+   "steps": ["Tap 30 days in the orange bar at the top.", "Usage is billed, warnings go out and invoices close in Stripe.", "Tap the bell to see what happened, then Messages for every email sent."]},
+  {"title": "Question a charge, as a customer", "who": "Maya, a customer of the dubbing studio", "email": "maya@example.com", "go": "me",
+   "steps": ["Under Next invoice, tap Question this line and say what looks wrong.", "The bell at the top shows the emails Maya has received.", "Then run the next scenario to answer her as the company."]},
+  {"title": "Answer the question, as the company", "who": "Finance team at the video dubbing studio", "email": "finance@dubline.example", "go": "company:dubline/safety",
+   "steps": ["Under Questioned invoice lines, tap Credit it or Explain.", "If nobody answers before the month closes, UnitIQ credits it in full by itself.", "Rules it cannot break, at the top, shows what happened under each rule."]},
+  {"title": "Sign up as a brand new customer", "who": "Someone new", "email": null, "go": "join:voxa",
+   "steps": ["Pick a plan, fill in a name, an email and a password.", "Pay with the test card 4242 4242 4242 4242, any future date, any 3 digits.", "You land on your own billing page."]},
+  {"title": "See every email, notice and event", "who": "Finance team at the video dubbing studio", "email": "finance@dubline.example", "go": "company:dubline/messages",
+   "steps": ["Every message, newest first: emails to customers, notices to the team, events to other tools.", "Settings, Send events to your own tools: tap Use the built-in test receiver, then Send a test event.", "Back on Messages, To your tools shows exactly what was sent."]}
+ ]
+}

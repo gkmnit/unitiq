@@ -1,0 +1,8 @@
+From: Draftloom <billing@example.com>
+To: lucia@zapateria.example
+Subject: Payment received: $26.25 of credit
+Date: Tue, 15 Dec 2026 00:00:00 GMT
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Thanks. You paid $25.00 by card and $26.25 of credit is on your account. It comes off your usage on the next invoice.

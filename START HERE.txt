@@ -1,0 +1,98 @@
+UNITIQ: START HERE
+========================
+
+You only ever double-click files in this folder. No typing code.
+
+
+ONCE: INSTALL NODE.JS
+---------------------
+UnitIQ needs Node.js, a free program. Go to https://nodejs.org, click the big LTS button,
+install it with the normal options. That's all.
+
+
+TWO WAYS TO RUN IT
+------------------
+
+1 START PRACTICE MODE.cmd
+   Works right now. Uses a pretend Stripe built into UnitIQ, so you need no Stripe account
+   and no internet. Everything works: billing, invoices, card payments with test cards, emails,
+   warnings, credits, plan changes. Use this to learn it, practise, and as a backup on the day.
+
+2 START REAL STRIPE.cmd
+   The same app, talking to your real Stripe account in test mode. It is already built. It only
+   waits for your key:
+     a. Double-click it. If there is no key yet, Notepad opens a settings file.
+     b. Paste your Stripe test key after  STRIPE_SECRET_KEY=   (it starts with sk_test_).
+        You find it in the Stripe Dashboard: Developers, then API keys, then Secret key.
+     c. Save, close Notepad, double-click 2 START REAL STRIPE.cmd again.
+   The first time it builds the demo inside your Stripe account (a few minutes). After that it
+   starts straight away, and everything you do also shows in your Stripe Dashboard.
+
+The two keep separate data, so you can switch between them any time. Run one at a time.
+A black window opens with each. Keep it open while you use UnitIQ. Close it to stop.
+Your browser opens by itself at  http://localhost:4242
+
+
+LOGGING IN
+----------
+Every login uses the password:   Password@123
+
+Easiest: on the login page, pick a scenario under "Try it: scenarios" and press Start. It logs
+you in as the right person, opens the right page, and shows the steps in a green box at the top.
+
+  You, the owner of UnitIQ:   admin@unitiq.local
+  A company's finance team:         finance@dubline.example  (video dubbing)
+                                    finance@draftloom.example  (AI writing)
+                                    and the others listed under Logins when you are the owner
+  A customer of that company:       maya@example.com  (Dubline)
+                                    ben@example.co.uk  (Draftloom)
+  Someone brand new:                open  http://localhost:4242/join/voxa  and sign up
+                                    Pay with card 4242 4242 4242 4242, any future date, any 3 digits
+
+
+THE SCENARIOS (also on the login page)
+--------------------------------------
+  1. See every company at a glance                 (owner)
+  2. Start any idea from the organisers' list      (owner, Industry library, Try it)
+  3. Find the customers who lose you money         (finance at the AI writing company)
+  4. Watch a month of billing happen               (finance at the dubbing studio, 30 days button)
+  5. Question a charge, as a customer              (Maya)
+  6. Answer the question, as the company           (finance at the dubbing studio)
+  7. Sign up as a brand new customer               (anyone)
+  8. See every email, notice and event             (finance at the dubbing studio, Messages)
+
+
+WHERE MESSAGES GO
+-----------------
+  The bell at the top      New messages, with a pop-up when one arrives. Customers and finance
+                           teams both have one.
+  Messages page            Everything sent, newest first: emails to customers, notices to the
+                           company's team, events to other tools.
+  Emails                   Saved as files in  data\mail  that you double-click to read.
+                           To send real emails, see "Emails to customers" in the .env file:
+                           free choices are Mailpit (a pretend inbox on your computer), Gmail and
+                           Brevo's free plan.
+
+
+PHONE DEMO (customer on the phone, company on the laptop)
+---------------------------------------------------------
+  1. Phone and laptop on the same network. Safest: turn on your iPhone's Personal Hotspot
+     and join it from the laptop. Then start UnitIQ.
+  2. Laptop: log in as admin@unitiq.local / Password@123 and open the customer's company.
+  3. Phone: in Safari, open the address the black window shows (it ends in /#/phone).
+     Tap any customer. Usage is one tab, Plans and pricing the other.
+  4. Many customers see their own language (Spanish, Hindi, Urdu, French, Portuguese, Arabic).
+     The English button switches the same page to English.
+  5. Upgrade, switch at renewal, change a setting or buy credit on the phone: the laptop pops
+     up the notice within a few seconds, with what it does to bill, cost and profit.
+  6. Buying credit opens Stripe's payment page. Card 4242 4242 4242 4242, any future date,
+     any 3 digits. After paying you come back to the customer's page.
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+  "Node.js is not installed"   Install it from https://nodejs.org (LTS), then try again.
+  The browser says it can't connect   The black window was closed. Double-click the START file.
+  Address already in use       Another UnitIQ window is open. Close it first.
+  Want the practice data fresh again   Double-click SETUP.cmd and type yes.
+  Want to check everything still works   Double-click CHECK.cmd. It should end with ALL PASSED.
